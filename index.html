@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ôn Thi Giáo Lý Hôn Nhân - 34 Câu Chuẩn</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FAF6F0',
+                        ivory: '#FFFDF9',
+                        gold: {
+                            light: '#E8D5B5',
+                            DEFAULT: '#C59B43',
+                            dark: '#9E7828',
+                        },
+                        burgundy: {
+                            light: '#FDF2F4',
+                            soft: '#F4D7DC',
+                            DEFAULT: '#8C2D40',
+                            dark: '#6B1F2E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF6F0;
+            color: #3A2E2B;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .card-shadow {
+            box-shadow: 0 8px 24px -6px rgba(140, 45, 64, 0.08), 0 2px 8px -2px rgba(197, 155, 67, 0.12);
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar for handbook */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E8D5B5;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start p-3 sm:p-5">
+
+    <!-- Main Mobile Container -->
+    <div id="app" class="w-full max-w-md mx-auto flex flex-col min-h-[92vh]">
+        
+        <!-- Toast Notification (No alert() used) -->
+        <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-burgundy text-white text-sm font-medium px-5 py-3 rounded-full shadow-lg transition-all duration-300 opacity-0 pointer-events-none flex items-center gap-2 whitespace-nowrap">
+            <span id="toast-icon">✨</span>
+            <span id="toast-msg">Đã sao chép kết quả!</span>
+        </div>
+
+        <!-- ==================== SCREEN 1: HOME ==================== -->
+        <section id="screen-home" class="fade-in flex flex-col flex-1 justify-between py-2">
+            <div>
+                <!-- Header Emblem -->
+                <div class="text-center mt-2 mb-6">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-burgundy-light border-2 border-gold/40 mb-3 shadow-sm">
+                        <span class="text-3xl">💍</span>
+                    </div>
+                    <p class="text-xs font-semibold tracking-widest uppercase text-gold-dark mb-1">Giáo Lý Hôn Nhân</p>
+                    <h1 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy leading-tight">
+                        Ôn Thi 34 Câu Chuẩn
+                    </h1>
+                    <p class="text-sm text-stone-500 mt-2 px-4">
+                        Cùng nhau ôn luyện thật vững để tự tin vượt qua kỳ sát hạch và sớm về chung một nhà!
+                    </p>
+                </div>
+
+                <!-- 3 Mode Cards -->
+                <div class="space-y-3.5">
+                    <!-- Mode 1: 20 Random -->
+                    <button onclick="startQuiz(20)" class="w-full text-left bg-ivory hover:bg-burgundy-light/40 active:scale-[0.98] transition-all p-4 rounded-2xl border border-gold-light card-shadow flex items-center gap-4 group">
+                        <div class="w-12 h-12 rounded-xl bg-burgundy text-white flex items-center justify-center text-xl shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                            🎯
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <h2 class="font-bold text-base text-burgundy-dark">Thi thử 20 câu ngẫu nhiên</h2>
+                                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-burgundy-light text-burgundy">Phổ biến</span>
+                            </div>
+                            <p class="text-xs text-stone-500 mt-1">Chọn ngẫu nhiên 20/34 câu, xáo trộn đáp án A/B/C/D như thi thật.</p>
+                        </div>
+                    </button>
+
+                    <!-- Mode 2: Full 34 -->
+                    <button onclick="startQuiz(34)" class="w-full text-left bg-ivory hover:bg-burgundy-light/40 active:scale-[0.98] transition-all p-4 rounded-2xl border border-gold-light card-shadow flex items-center gap-4 group">
+                        <div class="w-12 h-12 rounded-xl bg-gold text-white flex items-center justify-center text-xl shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                            🏆
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="font-bold text-base text-stone-800">Làm trọn bộ 34 câu</h2>
+                            <p class="text-xs text-stone-500 mt-1">Tổng ôn toàn diện không bỏ sót bất kỳ câu hỏi nào trong bộ đề.</p>
+                        </div>
+                    </button>
+
+                    <!-- Mode 3: Handbook -->
+                    <button onclick="openHandbook()" class="w-full text-left bg-ivory hover:bg-burgundy-light/40 active:scale-[0.98] transition-all p-4 rounded-2xl border border-gold-light card-shadow flex items-center gap-4 group">
+                        <div class="w-12 h-12 rounded-xl bg-stone-700 text-white flex items-center justify-center text-xl shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                            📖
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="font-bold text-base text-stone-800">Sổ tay 34 câu & Mẹo nhớ</h2>
+                            <p class="text-xs text-stone-500 mt-1">Xem nhanh đáp án chuẩn, mẹo học thuộc và công thức tính họ máu.</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer Note -->
+            <div class="mt-8 text-center">
+                <div class="inline-block bg-ivory/80 border border-gold-light/70 rounded-xl px-4 py-2.5 text-xs text-stone-500">
+                    💡 Mẹo nhỏ: Đạt từ <strong class="text-burgundy">8.0 điểm trở lên</strong> là Cha duyệt cho rước nàng/chàng về dinh!
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 2: QUIZ ==================== -->
+        <section id="screen-quiz" class="hidden fade-in flex-col flex-1">
+            <!-- Top Bar -->
+            <div class="flex items-center justify-between mb-3">
+                <button onclick="goHome()" class="text-xs font-semibold text-stone-500 hover:text-burgundy flex items-center gap-1 py-1.5 px-2.5 rounded-lg bg-ivory border border-gold-light/60 active:scale-95">
+                    ← Thoát
+                </button>
+                <div class="text-xs font-bold text-burgundy bg-burgundy-light px-3 py-1.5 rounded-full border border-burgundy-soft">
+                    Điểm: <span id="quiz-score">0</span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="mb-4">
+                <div class="flex justify-between text-xs font-medium text-stone-500 mb-1.5">
+                    <span id="quiz-progress-text">Câu 1 / 20</span>
+                    <span id="quiz-percent">5%</span>
+                </div>
+                <div class="w-full h-2.5 bg-gold-light/40 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-gold to-burgundy rounded-full transition-all duration-300" style="width: 5%"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-ivory rounded-2xl p-5 border border-gold-light card-shadow mb-4">
+                <span id="question-badge" class="inline-block text-[11px] font-bold uppercase tracking-wider text-gold-dark bg-cream px-2.5 py-1 rounded-md border border-gold-light/60 mb-2.5">
+                    Câu hỏi số 1
+                </span>
+                <h2 id="question-text" class="text-base sm:text-lg font-bold text-stone-800 leading-snug">
+                    Nội dung câu hỏi sẽ hiển thị ở đây...
+                </h2>
+            </div>
+
+            <!-- Options List -->
+            <div id="options-container" class="space-y-2.5 mb-4">
+                <!-- Buttons injected by JS -->
+            </div>
+
+            <!-- Feedback & Explanation Box -->
+            <div id="feedback-box" class="hidden fade-in rounded-2xl p-4 mb-4 border">
+                <div class="flex items-start gap-2.5">
+                    <span id="feedback-icon" class="text-lg shrink-0 mt-0.5">✅</span>
+                    <div class="flex-1">
+                        <p id="feedback-title" class="font-bold text-sm mb-1">Chính xác!</p>
+                        <p id="feedback-tip" class="text-xs sm:text-sm leading-relaxed text-stone-700"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Button -->
+            <div class="mt-auto pt-2 pb-4">
+                <button id="btn-next" onclick="nextQuestion()" class="hidden w-full py-3.5 rounded-xl bg-burgundy hover:bg-burgundy-dark active:scale-[0.98] text-white font-bold text-sm shadow-md transition-all">
+                    Câu tiếp theo →
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 3: RESULT ==================== -->
+        <section id="screen-result" class="hidden fade-in flex-col flex-1 py-2">
+            <div class="bg-ivory rounded-3xl p-6 border border-gold-light card-shadow text-center mb-4">
+                <div id="result-emoji" class="text-5xl mb-3">💍</div>
+                <p class="text-xs font-bold uppercase tracking-widest text-gold-dark mb-1">Kết quả sát hạch</p>
+                <h2 id="result-score-big" class="font-serif text-4xl font-bold text-burgundy mb-1">18 / 20</h2>
+                <p class="text-sm font-semibold text-stone-600 mb-4">
+                    Quy đổi thang điểm 10: <span id="result-score-10" class="text-burgundy font-bold text-base">9.0 / 10</span>
+                </p>
+
+                <!-- Cha xu message -->
+                <div id="result-message-box" class="bg-burgundy-light/70 border border-burgundy-soft rounded-2xl p-4 text-sm text-burgundy-dark leading-relaxed mb-5">
+                    Lời chúc của Cha xứ...
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="space-y-2.5">
+                    <button onclick="copyResultForZalo()" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                        <span>📋</span> Copy kết quả gửi Zalo
+                    </button>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="retryCurrentMode()" class="py-3 rounded-xl bg-burgundy hover:bg-burgundy-dark active:scale-[0.98] text-white font-semibold text-sm transition-all">
+                            🔄 Làm lại đề mới
+                        </button>
+                        <button onclick="goHome()" class="py-3 rounded-xl bg-cream hover:bg-gold-light/40 active:scale-[0.98] text-stone-700 font-semibold text-sm border border-gold-light transition-all">
+                            🏠 Về trang chủ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wrong Answers Review -->
+            <div id="wrong-review-section" class="hidden mb-6">
+                <h3 class="font-bold text-sm text-burgundy-dark mb-2.5 px-1 flex items-center gap-1.5">
+                    <span>📌</span> Xem lại các câu làm sai (<span id="wrong-count">0</span>)
+                </h3>
+                <div id="wrong-list" class="space-y-3">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 4: HANDBOOK ==================== -->
+        <section id="screen-handbook" class="hidden fade-in flex-col flex-1">
+            <!-- Sticky Top Bar -->
+            <div class="sticky top-0 z-20 bg-cream/95 backdrop-blur-sm pt-1 pb-3">
+                <div class="flex items-center justify-between mb-3">
+                    <button onclick="goHome()" class="text-xs font-semibold text-stone-600 hover:text-burgundy flex items-center gap-1 py-1.5 px-3 rounded-lg bg-ivory border border-gold-light active:scale-95">
+                        ← Trang chủ
+                    </button>
+                    <h2 class="font-serif font-bold text-lg text-burgundy">Sổ Tay 34 Câu Chuẩn</h2>
+                    <div class="w-16"></div>
+                </div>
+                <!-- Search Input -->
+                <div class="relative">
+                    <input id="handbook-search" type="text" oninput="filterHandbook()" placeholder="Tìm nhanh từ khóa (vd: họ máu, phá thai, nhẫn)..." class="w-full bg-ivory border border-gold-light rounded-xl py-2.5 pl-9 pr-4 text-sm focus:outline-none focus:border-burgundy transition-colors">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-sm">🔍</span>
+                </div>
+            </div>
+
+            <!-- Special Formula Card: Họ máu -->
+            <div class="bg-gradient-to-br from-burgundy to-burgundy-dark text-white rounded-2xl p-4 mb-4 shadow-md">
+                <div class="flex items-center gap-2 mb-1.5">
+                    <span class="text-lg">🧮</span>
+                    <h3 class="font-bold text-sm tracking-wide uppercase text-gold-light">Công thức tính họ máu hàng ngang</h3>
+                </div>
+                <p class="text-sm font-bold mb-2 bg-white/10 rounded-lg px-3 py-1.5 inline-block">
+                    Bậc = Tổng số người trong sơ đồ − 1
+                </p>
+                <ul class="text-xs space-y-1 text-burgundy-light">
+                    <li>• <strong>Kết quả ≥ 5:</strong> Được phép kết hôn bình thường.</li>
+                    <li>• <strong>Kết quả = 3 hoặc = 4:</strong> Mắc ngăn trở, <u>được xin phép chuẩn</u>.</li>
+                    <li>• <strong>Kết quả = 2 (anh chị em ruột)</strong> hoặc <strong>Hàng dọc:</strong> Cấm tuyệt đối.</li>
+                </ul>
+            </div>
+
+            <!-- 34 Questions List -->
+            <div id="handbook-list" class="space-y-3 pb-8">
+                <!-- Injected by JS -->
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ==================== DATA & LOGIC ==================== -->
+    <script>
+        // Complete 34 Standard Questions Database
+        const QUESTIONS_DB = [
+            {
+                id: 1,
+                q: "Đặc tính hôn nhân Công giáo là gì?",
+                options: [
+                    "Đơn nhất và bất khả phân ly.",
+                    "Đa thê và có thể ly dị khi không hòa hợp.",
+                    "Tự do và bình đẳng trước pháp luật.",
+                    "Tình yêu và sự chung thủy tạm thời."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: 1 vợ 1 chồng – Trọn đời bên nhau (Đơn nhất – Bất khả phân ly)."
+            },
+            {
+                id: 2,
+                q: "Mục đích hôn nhân Công giáo là gì?",
+                options: [
+                    "Mưu ích cho đôi vợ chồng, sinh sản và giáo dục con cái.",
+                    "Chỉ nhằm mục đích duy trì nòi giống cho gia tộc.",
+                    "Giúp hai bên gia đình gắn kết kinh tế và địa vị.",
+                    "Thỏa mãn nhu cầu tình cảm cá nhân của đôi bạn."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Yêu nhau – Sinh con – Dạy con (Mưu ích cho vợ chồng + Sinh sản & giáo dục con cái)."
+            },
+            {
+                id: 3,
+                q: "Bí tích Hôn nhân do ai thiết lập?",
+                options: [
+                    "Chúa Giêsu Kitô.",
+                    "Đức Giáo Hoàng và các Giám mục.",
+                    "Thánh Phêrô và các Tông đồ.",
+                    "Các Cha xứ trong Giáo phận."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Mọi Bí tích trong Đạo đều do Chúa Giêsu Kitô thiết lập (Ngài nâng hôn nhân tự nhiên lên hàng Bí tích)."
+            },
+            {
+                id: 4,
+                q: "Theo Bộ Giáo Luật (1983), có bao nhiêu ngăn trở tiêu hôn?",
+                options: [
+                    "12 ngăn trở.",
+                    "10 ngăn trở.",
+                    "7 ngăn trở.",
+                    "14 ngăn trở."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Con số 12 (giống 12 tháng trong năm hoặc 12 Thánh Tông đồ)."
+            },
+            {
+                id: 5,
+                q: "Theo sách Giáo lý, có mấy điều kiện để cử hành Bí tích Hôn phối?",
+                options: [
+                    "4 điều kiện: Đã được Rửa Tội, tự do kết hôn, ưng thuận kết hôn, cử hành theo thể thức Hội Thánh.",
+                    "3 điều kiện: Đủ tuổi kết hôn, có giấy đăng ký dân sự, có 2 người làm chứng.",
+                    "2 điều kiện: Hai bên yêu thương nhau và được cha mẹ hai bên đồng ý.",
+                    "4 điều kiện: Đã Rửa Tội, đã Thêm Sức, có nhẫn cưới, tổ chức tiệc cưới."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ 4 chữ đầu: Rửa – Tự – Ưng – Thể (Đã Rửa tội – Tự do – Ưng thuận – Đúng Thể thức)."
+            },
+            {
+                id: 6,
+                q: "Khuôn mẫu của tình yêu vợ chồng là gì?",
+                options: [
+                    "Tình yêu của Chúa Kitô đối với Hội Thánh.",
+                    "Tình yêu của cha mẹ dành cho con cái.",
+                    "Tình bạn tri kỷ gắn bó suốt cuộc đời.",
+                    "Tình yêu lãng mạn trong văn học nghệ thuật."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Chúa Kitô yêu Hội Thánh (trọn vẹn, trung thành, hy sinh) sao thì vợ chồng yêu nhau vậy."
+            },
+            {
+                id: 7,
+                q: "Ai là người cử hành (thừa tác viên) Bí tích Hôn phối?",
+                options: [
+                    "Chính đôi bạn (cô dâu và chú rể).",
+                    "Cha xứ chủ sự Thánh lễ cưới.",
+                    "Đức Giám mục Giáo phận.",
+                    "Hai người làm chứng và Cha xứ."
+                ],
+                answer: 0,
+                tip: "Cẩn thận bị bẫy! Chính đôi bạn tự trao ban Bí tích cho nhau. Cha xứ chỉ là người chứng hôn."
+            },
+            {
+                id: 8,
+                q: "Ai là người được phép chứng hôn hợp lệ?",
+                options: [
+                    "Đấng Bản quyền địa phương, Cha xứ, hoặc Linh mục/Phó tế được ủy quyền cùng ít nhất 2 nhân chứng.",
+                    "Bất kỳ Linh mục hoặc Tu sĩ nào có mặt tại nhà thờ.",
+                    "Cha mẹ hai bên gia đình cùng đại diện họ hàng.",
+                    "Trưởng ban hành giáo xứ và 2 người làm chứng."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Đấng Bản quyền / Cha xứ (hoặc Linh mục, Phó tế được ủy quyền) + ít nhất 2 nhân chứng."
+            },
+            {
+                id: 9,
+                q: "Tại sao kinh nguyện trong đời sống hôn nhân lại cần thiết?",
+                options: [
+                    "Giúp vợ chồng gắn bó với Chúa, hiệp nhất tha thứ cho nhau và làm gương giáo dục đức tin cho con cái.",
+                    "Chỉ để giữ đúng truyền thống của ông bà tổ tiên để lại.",
+                    "Để hàng xóm thấy gia đình sống đạo đức và hòa thuận.",
+                    "Giúp gia đình chắc chắn làm ăn phát đạt và giàu có."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Gần Chúa – Tha thứ cho nhau – Làm gương cho con."
+            },
+            {
+                id: 10,
+                q: "Sự khiết tịnh trong đời sống hôn nhân là gì?",
+                options: [
+                    "Biết làm chủ bản thân, sống thủy chung tuyệt đối và tôn trọng phẩm giá nhau.",
+                    "Sống hoàn toàn kiêng khem, không gần gũi vợ chồng.",
+                    "Chỉ cần giữ gìn thân xác trước khi cưới, sau cưới thì không cần.",
+                    "Sống khép kín, không giao tiếp với người khác giới."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Làm chủ – Thủy chung – Tôn trọng."
+            },
+            {
+                id: 11,
+                q: "Đôi bạn quan hệ tình dục trước hôn nhân khi chưa phải vợ chồng thì phạm tội gì?",
+                options: [
+                    "Tội tà dâm (lỗi Điều răn thứ 6).",
+                    "Tội ngoại tình (lỗi Điều răn thứ 6).",
+                    "Không có tội nếu cả hai thực sự yêu nhau và dự định sẽ cưới.",
+                    "Tội lỗi nhẹ, chỉ cần cầu nguyện ở nhà là được."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Chưa cưới = Tội tà dâm (khác với đã có vợ/chồng mà quan hệ người ngoài là Ngoại tình)."
+            },
+            {
+                id: 12,
+                q: "Theo Giáo huấn Hội Thánh, đặt dụng cụ tử cung (vòng tránh thai) còn gọi là gì?",
+                options: [
+                    "Phá thai sớm (lỗi Điều răn thứ 5).",
+                    "Biện pháp điều hòa sinh sản tự nhiên được khuyến khích.",
+                    "Biện pháp y tế an toàn, không liên quan đến luân lý.",
+                    "Tội lỗi nhẹ thuộc Điều răn thứ 6."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Đặt vòng = Phá thai sớm (ngăn trứng đã thụ tinh làm tổ, lỗi Điều răn thứ 5: Chớ giết người)."
+            },
+            {
+                id: 13,
+                q: "Vì lý do kinh tế hoặc nhà đông con, tránh thai nhân tạo có tội không?",
+                options: [
+                    "Có tội; nếu cần giãn con chỉ được dùng phương pháp điều hòa sinh sản tự nhiên.",
+                    "Không có tội vì hoàn cảnh kinh tế khó khăn là lý do chính đáng.",
+                    "Chỉ có tội nếu chưa sinh đủ 2 người con.",
+                    "Được phép dùng nếu có sự đồng ý của cả hai vợ chồng."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Có tội – Mục đích tốt không biện minh cho phương tiện xấu. Chỉ được dùng phương pháp tự nhiên."
+            },
+            {
+                id: 14,
+                q: "Một người ép người khác hoặc giới thiệu người đó đi phá thai thì thế nào?",
+                options: [
+                    "Phạm tội trọng (cộng tác giết người) và mắc vạ tuyệt thông.",
+                    "Chỉ là tội nhẹ vì mình không phải người trực tiếp phá thai.",
+                    "Không có tội nếu chỉ giới thiệu địa chỉ giúp bạn bè.",
+                    "Phạm tội trọng nhưng không mắc vạ tuyệt thông."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Cộng tác trực tiếp phá thai = Tội trọng (Điều răn thứ 5) + Mắc vạ tuyệt thông."
+            },
+            {
+                id: 15,
+                q: "Một người bị ràng buộc bởi hôn nhân trước có được xin phép chuẩn hay phép tha để kết hôn mới không?",
+                options: [
+                    "Không được, vì dây hôn phối thuộc luật Thiên Chúa.",
+                    "Được, nếu đã ly dị dân sự tại tòa án trên 5 năm.",
+                    "Được, nếu có đơn xin phép chuẩn gửi lên Đức Giám mục.",
+                    "Được, nếu người vợ/chồng cũ đồng ý ký giấy cho phép."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Không được! Dây hôn phối thuộc luật Chúa nên không chuẩn được (trừ khi người cũ qua đời hoặc tòa án Giáo hội tuyên bố vô hiệu)."
+            },
+            {
+                id: 16,
+                q: "Cha mẹ cộng tác với Thiên Chúa sinh thành dưỡng dục ta, Điều răn Chúa dạy ta điều gì?",
+                options: [
+                    "Điều răn thứ 4 dạy thảo kính, yêu thương, phụng dưỡng cha mẹ.",
+                    "Điều răn thứ 5 dạy bảo vệ sự sống của cha mẹ.",
+                    "Điều răn thứ 3 dạy luôn vâng lời cha mẹ trong mọi chuyện.",
+                    "Điều răn thứ 6 dạy giữ gìn danh dự cho gia đình."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Điều răn thứ 4 – Thảo kính cha mẹ."
+            },
+            {
+                id: 17,
+                q: "Cha mẹ phải giáo dục con cái trên 4 phương diện nào?",
+                options: [
+                    "Thể lý, trí thức, đạo đức và đức tin.",
+                    "Tâm lý, tài chính, nghề nghiệp và tôn giáo.",
+                    "Thể chất, ngoại ngữ, kỹ năng sống và văn hóa.",
+                    "Sức khỏe, học vấn, tình cảm và giao tiếp."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ 4 chữ: Thể – Trí – Đức – Tin (Thể lý – Trí thức – Đạo đức – Đức tin)."
+            },
+            {
+                id: 18,
+                q: "Đôi bạn có họ máu theo hàng dọc 4 cấp có được xin phép chuẩn hay phép tha không?",
+                options: [
+                    "Không được, hàng dọc bị cấm tuyệt đối ở mọi cấp độ.",
+                    "Được xin phép chuẩn vì đã đến cấp thứ 4.",
+                    "Được kết hôn bình thường mà không cần xin phép chuẩn.",
+                    "Được phép chuẩn nếu có lý do đặc biệt nghiêm trọng."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Họ máu HÀNG DỌC (ông bà – cha mẹ – con – cháu) = Cấm tuyệt đối mọi cấp, không bao giờ chuẩn."
+            },
+            {
+                id: 19,
+                q: "Ông nội của cô gái và bố của chàng trai là anh em ruột, đôi bạn có tiến tới hôn nhân được không?",
+                options: [
+                    "Được, vì áp dụng công thức (6 − 1 = 5 bậc hàng ngang, ≥ 5 được cưới bình thường).",
+                    "Không được, vì là bậc 4 hàng ngang phải xin phép chuẩn.",
+                    "Không được, vì là họ máu hàng dọc cấm tuyệt đối.",
+                    "Chỉ được xin phép chuẩn vì là bậc 3 hàng ngang."
+                ],
+                answer: 0,
+                tip: "Cách tính: 6 người (Ông cố chung + Ông nội + Bố cô gái + Cô gái + Bố chàng trai + Chàng trai) − 1 = 5 bậc hàng ngang → ≥ 5 được cưới!"
+            },
+            {
+                id: 20,
+                q: "Tại sao gia đình Kitô hữu được gọi là Hội Thánh tại gia?",
+                options: [
+                    "Vì là nơi đầu tiên con cái nghe Tin Mừng, học cầu nguyện và sống đức tin yêu thương.",
+                    "Vì trong nhà có treo ảnh tượng Chúa và bàn thờ gia tiên.",
+                    "Vì gia đình đóng góp nhiều tiền bạc cho nhà thờ giáo xứ.",
+                    "Vì cha mẹ có quyền ban các Bí tích cho con cái tại nhà."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Nơi đầu tiên học Đạo – Cầu nguyện – Sống yêu thương."
+            },
+            {
+                id: 21,
+                q: "Tại sao Tôn giáo có vai trò quan trọng trong đời sống hôn nhân và gia đình?",
+                options: [
+                    "Là nền tảng giúp vợ chồng chung thủy, biết hy sinh tha thứ và định hướng đạo đức cho con cái.",
+                    "Để tổ chức lễ cưới tại nhà thờ cho trang trọng và đẹp mắt.",
+                    "Chỉ quan trọng khi trong nhà gặp biến cố hoặc tang chế.",
+                    "Giúp vợ chồng không bao giờ xảy ra mâu thuẫn hay cãi vã."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Nền tảng giúp Chung thủy – Tha thứ – Dạy con nên người."
+            },
+            {
+                id: 22,
+                q: "Việc sinh sản con cái có ý nghĩa như thế nào trong đời sống hôn nhân?",
+                options: [
+                    "Là hoa trái tình yêu, quà tặng của Thiên Chúa và sự cộng tác vào công trình sáng tạo.",
+                    "Là nghĩa vụ bắt buộc để có người chăm sóc khi về già.",
+                    "Là cách duy nhất để giữ chân người bạn đời không ngoại tình.",
+                    "Là trách nhiệm riêng của người phụ nữ trong gia đình."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Hoa trái tình yêu – Quà tặng của Chúa – Cộng tác sáng tạo."
+            },
+            {
+                id: 23,
+                q: "Để đạt kết quả tốt trong việc giáo dục con cái, cha mẹ cần phải làm gì?",
+                options: [
+                    "Sống gương mẫu, yêu thương đúng mực và đồng nhất quan điểm giữa hai vợ chồng.",
+                    "Giao toàn bộ việc dạy dỗ cho nhà trường và giáo lý viên.",
+                    "Luôn nghiêm khắc trừng phạt để con cái sợ hãi và vâng lời.",
+                    "Đáp ứng mọi đòi hỏi vật chất của con để con được vui vẻ."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Làm gương – Yêu thương đúng mực – Đồng lòng."
+            },
+            {
+                id: 24,
+                q: "Tình yêu vợ chồng có 4 đặc tính nào?",
+                options: [
+                    "Nhân bản, trọn vẹn, chung thủy duy nhất và sinh sản.",
+                    "Lãng mạn, tự do, bình đẳng và giàu có.",
+                    "Bền vững, chia sẻ, tôn trọng và độc lập tài chính.",
+                    "Đơn nhất, bất khả phân ly, tự nguyện và công khai."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ 4 chữ: Nhân – Trọn – Thủy – Sinh (Nhân bản – Trọn vẹn – Chung thủy duy nhất – Sinh sản)."
+            },
+            {
+                id: 25,
+                q: "Ai đã lập nên hôn nhân (tự nhiên)?",
+                options: [
+                    "Chính Thiên Chúa thiết lập từ thuở tạo thiên lập địa.",
+                    "Do xã hội loài người tự quy ước để ổn định cuộc sống.",
+                    "Do Giáo hội Công giáo đặt ra vào thế kỷ đầu tiên.",
+                    "Do luật pháp của các quốc gia quy định."
+                ],
+                answer: 0,
+                tip: "Phân biệt kỹ: Hôn nhân tự nhiên = Thiên Chúa lập (từ tạo thiên lập địa); Bí tích Hôn nhân (Câu 3) = Chúa Giêsu lập."
+            },
+            {
+                id: 26,
+                q: "Vì sao cha mẹ cần có kế hoạch giáo dục và định hướng cho con cái?",
+                options: [
+                    "Giúp con phát triển toàn diện, tránh thói xấu xã hội và trở thành người có ích.",
+                    "Để ép con cái phải chọn đúng nghề nghiệp mà cha mẹ yêu thích.",
+                    "Để so sánh thành tích của con mình với con cái nhà khác.",
+                    "Để cha mẹ sớm được nghỉ ngơi và không phải lo lắng nữa."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Phát triển toàn diện – Tránh thói xấu – Nên người có ích."
+            },
+            {
+                id: 27,
+                q: "Đâu là nghi thức chính yếu của việc kết hôn Công giáo?",
+                options: [
+                    "Lời trao đổi sự ưng thuận của đôi bạn trước mặt Cha xứ và 2 nhân chứng.",
+                    "Nghi thức trao nhẫn cưới cho nhau trên cung thánh.",
+                    "Nghi thức ký tên vào sổ hôn phối của nhà thờ.",
+                    "Nghi thức Cha xứ làm phép nhẫn và rảy nước thánh."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Lời ưng thuận là chính yếu! Đeo nhẫn chỉ là nghi thức phụ diễn tả bên ngoài sau đó."
+            },
+            {
+                id: 28,
+                q: "Các Bí tích giúp ích gì trong đời sống hôn nhân gia đình?",
+                options: [
+                    "Ban ơn Chúa giúp vợ chồng thêm sức yêu thương, biết hòa giải tha thứ và cùng nhau nên thánh.",
+                    "Giúp gia đình tránh được hoàn toàn mọi bệnh tật và khó khăn.",
+                    "Chỉ có tác dụng trong ngày cử hành Thánh lễ cưới.",
+                    "Giúp vợ chồng không cần phải nỗ lực vun đắp tình cảm nữa."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Ban ơn Chúa – Thêm sức yêu thương – Biết tha thứ (nhất là Bí tích Hôn phối, Thánh Thể, Hòa giải)."
+            },
+            {
+                id: 29,
+                q: "Để thực hiện dấu chỉ tình yêu sau khi cử hành Bí tích Hôn phối (lúc trao nhẫn), đôi bạn sẽ nói điều gì?",
+                options: [
+                    "\"Xin nhận chiếc nhẫn này làm dấu chỉ tình yêu và lòng chung thủy của anh/em. Nhân danh Cha và Con và Thánh Thần.\"",
+                    "\"Anh/Em nhận em/anh làm vợ/chồng và hứa giữ lòng chung thủy lúc thịnh vượng cũng như lúc gian nan.\"",
+                    "\"Xin Chúa chúc lành cho chiếc nhẫn này để chúng con sống hạnh phúc suốt đời.\"",
+                    "\"Trước mặt cộng đoàn, anh/em xin trao nhẫn và hứa sẽ luôn chăm lo cho gia đình.\""
+                ],
+                answer: 0,
+                tip: "Đừng nhầm với lời ưng thuận! Lời trao nhẫn có câu: 'Xin nhận chiếc nhẫn này làm dấu chỉ tình yêu và lòng chung thủy...'."
+            },
+            {
+                id: 30,
+                q: "Những tội nào xúc phạm đến phẩm giá hôn nhân?",
+                options: [
+                    "Ngoại tình, ly dị, đa thê/đa phu, loạn luân và sống thử.",
+                    "Cãi vã nhỏ nhặt, bất đồng sở thích ăn uống và du lịch.",
+                    "Kết hôn muộn hoặc chưa có điều kiện mua nhà riêng.",
+                    "Sống chung với cha mẹ chồng/vợ sau khi kết hôn."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ 5 tội: Ngoại tình – Ly dị – Đa thê – Loạn luân – Sống thử."
+            },
+            {
+                id: 31,
+                q: "Trong khi cử hành Bí tích Hôn phối, đôi bạn phải cam kết 3 điều gì?",
+                options: [
+                    "Tự do kết hôn; yêu thương chung thủy trọn đời; đón nhận và giáo dục con cái theo luật Chúa.",
+                    "Tự do tài chính; mua nhà trước khi cưới; sinh ít nhất hai người con.",
+                    "Vâng lời cha mẹ hai bên; đi lễ mỗi ngày; không bao giờ giận nhau.",
+                    "Yêu thương nhau; cùng nhau làm giàu; chăm sóc ông bà nội ngoại."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ 3 cam kết: Tự do – Yêu thương trọn đời – Đón nhận & giáo dục con cái."
+            },
+            {
+                id: 32,
+                q: "Hôn nhân nghĩa là gì và nhằm mục đích gì?",
+                options: [
+                    "Là giao ước tình yêu sống chung suốt đời giữa một nam một nữ, nhằm mưu ích cho vợ chồng và sinh sản, giáo dục con cái.",
+                    "Là bản hợp đồng dân sự có thời hạn nhằm chia sẻ tài sản và trách nhiệm.",
+                    "Là nghi lễ truyền thống để ra mắt họ hàng hai bên và duy trì dòng họ.",
+                    "Là sự chung sống tự nguyện giữa hai người nhằm hỗ trợ nhau về mặt kinh tế."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Giao ước sống chung suốt đời + Mục đích (Yêu nhau – Sinh con – Dạy con)."
+            },
+            {
+                id: 33,
+                q: "Anh em con chú con bác (bố chàng trai và bố cô gái là anh em ruột) áp dụng công thức (Tổng số người − 1) thuộc bậc mấy và giải quyết thế nào?",
+                options: [
+                    "Bậc 4 hàng ngang (5 − 1 = 4), mắc ngăn trở nhưng được xin phép chuẩn theo Giáo luật.",
+                    "Bậc 5 hàng ngang, được tiến tới hôn nhân bình thường.",
+                    "Bậc 2 hàng ngang, bị cấm tuyệt đối không được chuẩn.",
+                    "Bậc 3 hàng ngang, bị cấm tuyệt đối không được chuẩn."
+                ],
+                answer: 0,
+                tip: "Cách tính: 5 người (Ông nội chung + Bố trai + Bố gái + Trai + Gái) − 1 = 4 bậc hàng ngang. Công thức: = 3 hoặc = 4 thì ĐƯỢC XIN PHÉP CHUẨN."
+            },
+            {
+                id: 34,
+                q: "Để chu toàn bổn phận sinh sản con cái trong tinh thần trách nhiệm, vợ chồng phải làm gì?",
+                options: [
+                    "Cân nhắc hoàn cảnh sức khỏe, kinh tế gia đình và chỉ dùng phương pháp điều hòa sinh sản tự nhiên khi cần giãn con.",
+                    "Sinh càng nhiều con càng tốt mà không cần quan tâm đến việc nuôi dạy.",
+                    "Dùng các biện pháp tránh thai nhân tạo hiện đại để chủ động kế hoạch hóa.",
+                    "Quyết định không sinh con để tập trung hoàn toàn cho sự nghiệp."
+                ],
+                answer: 0,
+                tip: "Mẹo nhớ: Cân nhắc hoàn cảnh – Dùng phương pháp tự nhiên – Không tránh thai nhân tạo, không phá thai."
+            }
+        ];
+
+        // App State
+        let currentModeCount = 20;
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let wrongAnswers = [];
+        let answered = false;
+
+        // Utility: Shuffle array (Fisher-Yates)
+        function shuffle(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Utility: Show Toast
+        let toastTimeout;
+        function showToast(msg, icon = "✨") {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2500);
+        }
+
+        // Screen Switcher
+        function showScreen(screenId) {
+            ['screen-home', 'screen-quiz', 'screen-result', 'screen-handbook'].forEach(id => {
+                const el = document.getElementById(id);
+                if (id === screenId) {
+                    el.classList.remove('hidden');
+                    el.classList.add('flex');
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            showScreen('screen-home');
+        }
+
+        // Start Quiz
+        function startQuiz(count) {
+            currentModeCount = count;
+            score = 0;
+            currentIndex = 0;
+            wrongAnswers = [];
+            
+            // Select and shuffle questions
+            let selected = count === 34 ? shuffle(QUESTIONS_DB) : shuffle(QUESTIONS_DB).slice(0, count);
+            
+            // Shuffle options for each question while tracking the correct text
+            currentQuestions = selected.map(item => {
+                const correctText = item.options[item.answer];
+                const shuffledOptions = shuffle(item.options);
+                return {
+                    ...item,
+                    shuffledOptions,
+                    correctIndex: shuffledOptions.indexOf(correctText),
+                    correctText
+                };
+            });
+
+            showScreen('screen-quiz');
+            renderQuestion();
+        }
+
+        function retryCurrentMode() {
+            startQuiz(currentModeCount);
+        }
+
+        // Render Current Question
+        function renderQuestion() {
+            answered = false;
+            const qObj = currentQuestions[currentIndex];
+            const total = currentQuestions.length;
+
+            // Update header & progress
+            document.getElementById('quiz-score').textContent = score;
+            document.getElementById('quiz-progress-text').textContent = `Câu ${currentIndex + 1} / ${total}`;
+            const pct = Math.round(((currentIndex + 1) / total) * 100);
+            document.getElementById('quiz-percent').textContent = `${pct}%`;
+            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+            // Update question card
+            document.getElementById('question-badge').textContent = `Câu gốc #${qObj.id}`;
+            document.getElementById('question-text').textContent = qObj.q;
+
+            // Hide feedback & next button
+            document.getElementById('feedback-box').classList.add('hidden');
+            const btnNext = document.getElementById('btn-next');
+            btnNext.classList.add('hidden');
+            btnNext.textContent = (currentIndex + 1 === total) ? "Xem kết quả sát hạch 🎉" : "Câu tiếp theo →";
+
+            // Render options A, B, C, D
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            qObj.shuffledOptions.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-left bg-ivory hover:bg-burgundy-light/30 active:scale-[0.99] transition-all p-3.5 rounded-xl border border-gold-light/80 flex items-start gap-3 shadow-sm";
+                btn.onclick = () => selectOption(idx, btn);
+                btn.innerHTML = `
+                    <span class="opt-letter w-7 h-7 rounded-lg bg-cream border border-gold-light text-burgundy font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[idx]}</span>
+                    <span class="text-sm text-stone-700 leading-snug font-medium flex-1">${optText}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        // Handle Option Selection
+        function selectOption(selectedIndex, selectedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const qObj = currentQuestions[currentIndex];
+            const isCorrect = selectedIndex === qObj.correctIndex;
+            const allBtns = document.querySelectorAll('.option-btn');
+
+            // Disable all buttons and style correct/wrong
+            allBtns.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-burgundy-light/30', 'active:scale-[0.99]');
+                const letterSpan = btn.querySelector('.opt-letter');
+
+                if (idx === qObj.correctIndex) {
+                    btn.classList.remove('bg-ivory', 'border-gold-light/80');
+                    btn.classList.add('bg-emerald-50', 'border-emerald-500', 'ring-1', 'ring-emerald-500');
+                    letterSpan.classList.remove('bg-cream', 'text-burgundy', 'border-gold-light');
+                    letterSpan.classList.add('bg-emerald-500', 'text-white', 'border-emerald-500');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.remove('bg-ivory', 'border-gold-light/80');
+                    btn.classList.add('bg-rose-50', 'border-rose-500', 'ring-1', 'ring-rose-500');
+                    letterSpan.classList.remove('bg-cream', 'text-burgundy', 'border-gold-light');
+                    letterSpan.classList.add('bg-rose-500', 'text-white', 'border-rose-500');
+                } else {
+                    btn.classList.add('opacity-55');
+                }
+            });
+
+            // Feedback box
+            const fbBox = document.getElementById('feedback-box');
+            const fbIcon = document.getElementById('feedback-icon');
+            const fbTitle = document.getElementById('feedback-title');
+            const fbTip = document.getElementById('feedback-tip');
+
+            fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+            if (isCorrect) {
+                score++;
+                document.getElementById('quiz-score').textContent = score;
+                fbBox.classList.add('bg-emerald-50', 'border-emerald-200');
+                fbIcon.textContent = "✅";
+                fbTitle.textContent = "Chính xác! Giỏi lắm con!";
+                fbTitle.className = "font-bold text-sm mb-1 text-emerald-800";
+            } else {
+                wrongAnswers.push({
+                    q: qObj.q,
+                    id: qObj.id,
+                    userAnswer: qObj.shuffledOptions[selectedIndex],
+                    correctAnswer: qObj.correctText,
+                    tip: qObj.tip
+                });
+                fbBox.classList.add('bg-rose-50', 'border-rose-200');
+                fbIcon.textContent = "❌";
+                fbTitle.textContent = "Chưa chính xác rồi!";
+                fbTitle.className = "font-bold text-sm mb-1 text-rose-800";
+            }
+            fbTip.textContent = qObj.tip;
+
+            // Show Next Button
+            const btnNext = document.getElementById('btn-next');
+            btnNext.classList.remove('hidden');
+            setTimeout(() => {
+                btnNext.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        function nextQuestion() {
+            if (currentIndex + 1 < currentQuestions.length) {
+                currentIndex++;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                showResult();
+            }
+        }
+
+        // Render Result Screen
+        function showResult() {
+            const total = currentQuestions.length;
+            const pct = (score / total) * 100;
+            const score10 = ((score / total) * 10).toFixed(1);
+
+            document.getElementById('result-score-big').textContent = `${score} / ${total}`;
+            document.getElementById('result-score-10').textContent = `${score10} / 10`;
+
+            const emojiEl = document.getElementById('result-emoji');
+            const msgBox = document.getElementById('result-message-box');
+
+            if (pct >= 80) {
+                emojiEl.textContent = pct === 100 ? "👑" : "💍";
+                msgBox.innerHTML = `<strong>Cha xứ chúc mừng:</strong> Đậu rồi! Chuẩn bị rước nàng/chàng về dinh thôi! 💍✨<br><span class="text-xs text-stone-600 mt-1 block">Phong độ rất vững, vào phòng sát hạch thật cứ bình tĩnh trả lời thế này nhé!</span>`;
+            } else {
+                emojiEl.textContent = "📖";
+                msgBox.innerHTML = `<strong>Cha xứ nhắn nhủ:</strong> Cố thêm chút nữa con nhé! Xem lại các câu sai bên dưới và lướt qua Sổ tay mẹo nhớ rồi làm lại một lượt là đậu chắc luôn! 💪`;
+            }
+
+            // Wrong Answers List
+            const wrongSection = document.getElementById('wrong-review-section');
+            const wrongList = document.getElementById('wrong-list');
+            wrongList.innerHTML = '';
+
+            if (wrongAnswers.length > 0) {
+                wrongSection.classList.remove('hidden');
+                document.getElementById('wrong-count').textContent = wrongAnswers.length;
+                wrongAnswers.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = "bg-ivory rounded-2xl p-4 border border-rose-200 shadow-sm text-xs sm:text-sm";
+                    card.innerHTML = `
+                        <p class="font-bold text-stone-800 mb-2">Câu #${item.id}: ${item.q}</p>
+                        <p class="text-rose-600 mb-1">❌ Bạn chọn: ${item.userAnswer}</p>
+                        <p class="text-emerald-700 font-semibold mb-2">✅ Đáp án chuẩn: ${item.correctAnswer}</p>
+                        <p class="text-stone-600 bg-cream rounded-lg p-2 text-xs">💡 ${item.tip}</p>
+                    `;
+                    wrongList.appendChild(card);
+                });
+            } else {
+                wrongSection.classList.add('hidden');
+            }
+
+            showScreen('screen-result');
+        }
+
+        // Copy Result for Zalo (using document.execCommand for iFrame/WebView compatibility)
+        function copyResultForZalo() {
+            const total = currentQuestions.length;
+            const score10 = ((score / total) * 10).toFixed(1);
+            const passed = (score / total) >= 0.8;
+            const statusText = passed 
+                ? "Đậu rồi! Cha duyệt cho rước về dinh thôi! 💍" 
+                : "Đang ôn thêm cho chắc 10/10 nè! 💪";
+
+            const textToCopy = `💍 ÔN THI GIÁO LÝ HÔN NHÂN\n🎯 Kết quả: ${score}/${total} câu (${score10}/10 điểm)\n💬 ${statusText}\n👉 Tới lượt anh/em làm thử xem được mấy điểm nha!`;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+                showToast("Đã copy! Mở Zalo dán gửi người yêu ngay nhé 💌", "✅");
+            } catch (err) {
+                showToast("Không thể tự động copy, vui lòng chụp màn hình nhé!", "⚠️");
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Handbook Mode
+        function openHandbook() {
+            document.getElementById('handbook-search').value = '';
+            renderHandbook(QUESTIONS_DB);
+            showScreen('screen-handbook');
+        }
+
+        function renderHandbook(list) {
+            const container = document.getElementById('handbook-list');
+            container.innerHTML = '';
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-sm text-stone-400">Không tìm thấy câu hỏi nào phù hợp...</div>`;
+                return;
+            }
+
+            list.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-ivory rounded-2xl p-4 border border-gold-light/80 shadow-sm";
+                card.innerHTML = `
+                    <div class="flex items-start gap-2 mb-1.5">
+                        <span class="text-xs font-bold bg-burgundy-light text-burgundy px-2 py-0.5 rounded-md shrink-0">Câu ${item.id}</span>
+                        <h4 class="font-bold text-sm text-stone-800 leading-snug">${item.q}</h4>
+                    </div>
+                    <p class="text-xs sm:text-sm text-emerald-800 font-medium bg-emerald-50/70 border border-emerald-100 rounded-xl p-2.5 mt-2">
+                        ✅ ${item.options[item.answer]}
+                    </p>
+                    <p class="text-xs text-stone-600 mt-2 pl-1">
+                        💡 <span class="italic">${item.tip}</span>
+                    </p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterHandbook() {
+            const keyword = document.getElementById('handbook-search').value.trim().toLowerCase();
+            if (!keyword) {
+                renderHandbook(QUESTIONS_DB);
+                return;
+            }
+            const filtered = QUESTIONS_DB.filter(item =>
+                item.q.toLowerCase().includes(keyword) ||
+                item.options[item.answer].toLowerCase().includes(keyword) ||
+                item.tip.toLowerCase().includes(keyword) ||
+                (`câu ${item.id}`).includes(keyword)
+            );
+            renderHandbook(filtered);
+        }
+    </script>
+</body>
+</html>
